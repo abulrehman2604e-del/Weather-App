@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hi???</title>
+    <style>
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+/* ==============================
+   EMERALD COLOR PALETTE
+================================= */
+
+:root {
+    --accent: #10806a;
+    --accent-dark: #0b5c4b;
+    --dark: #1f2a27;
+    --grey: #e8efec;
+    --nav-bg: #f3f7f5;
+    --border: #c3d0cb;
+    --text: #6b7a75;
+
+    --white: #ffffff;
+    --shadow: 0 15px 40px rgba(31, 42, 39, 0.10);
+}
+
+/* ==============================
+   GLOBAL STYLES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 15px;
+
+    padding: 30px;
+    font-family: "DM Sans", sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        var(--nav-bg),
+        var(--grey)
+    );
+
+    color: var(--dark);
+}
+
+/* ==============================
+   SEARCH INPUT
+================================= */
+
+#field {
+    width: 320px;
+    max-width: 100%;
+
+    padding: 18px 22px;
+
+    background-color: var(--white);
+    color: var(--dark);
+
+    border: 2px solid var(--border);
+    border-radius: 16px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+
+    box-shadow: 0 5px 15px rgba(31, 42, 39, 0.04);
+
+    transition: all 0.3s ease;
+}
+
+#field::placeholder {
+    color: var(--text);
+    opacity: 0.8;
+}
+
+#field:focus {
+    border-color: var(--accent);
+
+    box-shadow: 0 0 0 4px rgba(16, 128, 106, 0.12);
+}
+
+/* ==============================
+   SUBMIT BUTTON
+================================= */
+
+#btn {
+    padding: 18px 30px;
+
+    background: var(--accent);
+    color: var(--white);
+
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 6px 15px rgba(16, 128, 106, 0.18);
+
+    transition: all 0.3s ease;
+}
+
+#btn:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 20px rgba(16, 128, 106, 0.25);
+}
+
+#btn:active {
+    transform: translateY(0);
+}
+
+/* ==============================
+   WEATHER RESULTS CONTAINER
+================================= */
+
+#container {
+    width: 100%;
+    max-width: 450px;
+
+    margin-top: 20px;
+    padding: 25px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    box-shadow: var(--shadow);
+
+    color: var(--dark);
+    text-align: center;
+
+    transition: all 0.3s ease;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 20px;
+        gap: 12px;
+        align-content: center;
+    }
+
+    #field {
+        width: 100%;
+    }
+
+    #btn {
+        width: 100%;
+    }
+
+    #container {
+        max-width: 100%;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <h1>Weather App</h1>
+    <input type="text" placeholder="Enter a city name...." id="field">
+    <button onclick="activate()" id="btn">Submit</button>
+    <div id="container">
+
+    </div>
+    <script src="./la_weather_app.js"></script>
+</body>
+</html>
